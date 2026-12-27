@@ -1,0 +1,43 @@
+/* ── NOTIFICATION BELL ── */
+.notif-bell{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border-radius:10px;background:var(--bg);
+  border:1px solid var(--border);cursor:pointer;transition:all .15s;flex-shrink:0;
+}
+.notif-bell:hover{background:#e8f0fe;border-color:var(--primary);}
+.notif-badge{
+  position:absolute;top:-5px;right:-5px;
+  background:var(--danger);color:#fff;border-radius:100px;
+  font-size:10px;font-weight:800;padding:1px 5px;
+  min-width:18px;text-align:center;border:2px solid #fff;
+  display:none;
+}
+.notif-badge.visible{display:block;}
+
+/* ── NOTIFICATION CARD (in portal) ── */
+.notif-item{
+  background:#fff;border:1px solid var(--border);border-radius:12px;
+  padding:14px 16px;margin-bottom:8px;display:flex;gap:12px;
+  align-items:flex-start;cursor:pointer;transition:all .15s;
+}
+.notif-item:hover{border-color:var(--primary);background:var(--primary-light);}
+.notif-item.unread{border-left:3px solid var(--primary);background:#fafcff;}
+.notif-item.unread:hover{background:var(--primary-light);}
+.notif-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--primary);
+  flex-shrink:0;margin-top:5px;
+}
+.notif-dot.read{background:var(--border);}
+.notif-title{font-size:13px;font-weight:700;margin-bottom:2px;}
+.notif-body{font-size:12px;color:var(--text-2);line-height:1.5;}
+.notif-meta{font-size:11px;color:var(--text-2);margin-top:4px;}
+
+/* ── FEE REMINDER BADGE in table ── */
+.btn-reminder{
+  background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;
+  min-height:44px;padding:8px 12px;border-radius:9px;font-size:11px;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:all .15s;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.btn-reminder:hover{background:#c2410c;color:#fff;border-color:#c2410c;}
+

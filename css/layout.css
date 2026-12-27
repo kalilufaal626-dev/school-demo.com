@@ -1,0 +1,75 @@
+
+/* ── APP SHELL ── */
+#app{display:none;min-height:100vh;background:#f3f6fb;color:var(--ink);}
+.layout{display:flex;min-height:100vh;width:100%;}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+#app :focus-visible,.bottom-nav :focus-visible{outline:3px solid #8fb0f5;outline-offset:2px;}
+
+/* SIDEBAR */
+.sidebar{
+ width:272px;background:var(--sidebar);color:#fff;display:flex;flex-direction:column;
+ position:fixed;top:0;left:0;bottom:0;z-index:100;padding:28px 18px 24px;overflow-y:auto;
+}
+.brand{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:700;white-space:nowrap;}
+.sidebar .brand{padding:0 10px 30px;}
+.brand-icon{width:44px;height:44px;background:var(--primary);border-radius:12px;display:grid;place-items:center;flex:none;}
+.sidebar-nav{display:grid;gap:4px;}
+.nav-item{
+ display:flex;align-items:center;gap:16px;height:50px;padding:0 16px;border:0;border-radius:12px;background:none;
+ color:#b4bfd8;font-size:16px;font-weight:500;text-align:left;cursor:pointer;transition:background .18s ease,color .18s ease;
+}
+.nav-item:hover{background:var(--sidebar-hover);color:#fff;}
+.nav-item.active{background:var(--primary);color:#fff;font-weight:600;}
+.sidebar-user{margin-top:auto;padding:20px 10px 0;display:flex;align-items:center;gap:12px;}
+.user-info{flex:1;min-width:0;}
+.user-name{font-size:16px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;}
+.user-role{font-size:15px;color:#9aa7c4;}
+.signout{width:44px;height:44px;margin-right:-10px;border:0;border-radius:12px;background:none;color:#b4bfd8;display:grid;place-items:center;cursor:pointer;flex:none;}
+.signout:hover{background:var(--sidebar-hover);color:#fff;}
+.av{width:44px;height:44px;border-radius:50%;background:var(--wash);color:var(--primary-dark);display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;}
+.sidebar .av,.mobile-bar .av{background:#26345c;color:#fff;}
+
+/* MAIN */
+.main{flex:1;margin-left:272px;min-width:0;}
+.content{padding:36px 44px 56px;width:100%;max-width:1500px;}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:32px;}
+.page-who{display:flex;align-items:center;gap:20px;min-width:0;}
+#page-person:empty{display:none;}
+#page-person .av{width:68px;height:68px;font-size:22px;}
+.page-head h1{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.02em;}
+.page-head p{margin-top:4px;font-size:16px;color:var(--ink2);}
+.page-actions{display:flex;gap:12px;align-items:center;}
+.page-actions:empty{display:none;}
+.page-actions .btn{height:50px;padding:0 22px;border-radius:12px;font-size:16px;}
+.page{display:none;}
+.page.active{display:block;animation:pageIn .18s ease both;}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+.mobile-bar{display:none;}
+
+@media(max-width:1320px){
+ .sidebar{width:248px;}
+ .sidebar .brand{font-size:17px;padding:0 4px 30px;gap:11px;}
+ .sidebar-user{padding-left:0;padding-right:4px;}
+ .user-name{font-size:15px;}
+ .main{margin-left:248px;}
+ .content{padding:32px 32px 48px;}
+}
+@media(max-width:900px){
+ .sidebar{width:min(86vw,300px);transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility .25s;}
+ .sidebar.open{transform:none;visibility:visible;}
+ .main{margin-left:0;}
+ .mobile-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--sidebar);color:#fff;}
+ .mobile-bar .brand{font-size:16px;gap:10px;}
+ .mobile-bar .brand-icon{width:36px;height:36px;border-radius:9px;}
+ .mobile-bar .av{border:0;cursor:pointer;}
+ .content{padding:26px 20px calc(116px + env(safe-area-inset-bottom));}
+}
+@media(max-width:760px){
+ .page-head{display:block;margin-bottom:24px;}
+ .page-who{gap:16px;}
+ #page-person .av{width:56px;height:56px;font-size:19px;}
+ .page-head h1{font-size:28px;}
+ .page-actions{margin-top:20px;flex-wrap:wrap;}
+ .page-actions .btn{flex:1;padding:0 8px;font-size:15px;}
+}
+@media(prefers-reduced-motion:reduce){.sidebar,.page.active{transition:none;animation:none;}}

@@ -1,0 +1,60 @@
+@media(max-width:768px){
+ .att-grid{grid-template-columns:1fr;}
+ .att-card{align-items:flex-start;flex-direction:column;}
+ .att-toggle{width:100%;display:grid;grid-template-columns:1fr 1fr;}
+ .att-btn{min-height:44px;}
+ .card{border-radius:15px;margin-bottom:16px;}
+ .card-header{padding:13px 14px;align-items:flex-start;flex-wrap:wrap;}
+ .card-title{font-size:14px;}
+ .card-body{padding:14px;}
+ .card:has(> table){overflow-x:auto;-webkit-overflow-scrolling:touch;}
+ .sec-hdr{align-items:stretch;margin-bottom:14px;}
+ .sec-hdr > *, .sec-hdr .flex{width:100%;}
+ .sec-hdr .flex{align-items:stretch;flex-wrap:wrap;}
+ .sec-hdr .btn{flex:1 1 auto;}
+ .search-input{width:100%!important;font-size:16px;}
+ .form-row{grid-template-columns:1fr;}
+ .form-group{margin-bottom:13px;}
+ .form-group input,.form-group select,.form-group textarea{font-size:16px;}
+ .desktop-table{display:none;}
+ .mobile-card-list{display:block;}
+ .auth-box{padding:24px 20px 28px;border-radius:16px;}
+ .auth-box-wide{max-width:100%;}
+ .auth-page{padding:16px;}
+ .role-box h1{font-size:24px;}
+ .role-box>p{font-size:14px;margin-bottom:24px;}
+ .modal{
+ border-radius:20px 20px 0 0;max-width:100%;width:100%;
+ position:fixed;bottom:0;left:0;right:0;max-height:92dvh;padding:22px 18px calc(22px + env(safe-area-inset-bottom));
+ }
+ .modal-overlay{align-items:flex-end;padding:0;}
+ .modal-header{margin-bottom:18px;}
+ .modal-close{min-width:44px;width:44px;height:44px;}
+ .modal .flex.gap-2{width:100%;flex-wrap:wrap;}
+ .modal .flex.gap-2 .btn{flex:1 1 150px;}
+ .ann-card{padding:12px 14px;}
+ .ann-hdr{flex-direction:column;gap:4px;}
+ .info-banner{font-size:12px;padding:10px 12px;}
+ .toast-wrap{left:14px;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));}
+ .toast{width:100%;justify-content:center;}
+}
+
+@media(max-width:600px){
+ .role-box{max-width:280px;}
+ .role-cards{grid-template-columns:1fr;gap:10px;}
+ .role-card{width:100%;}
+}
+
+@media(max-width:480px){
+ .role-card{padding:18px 12px;}
+ .role-card .rc-icon{font-size:28px;}
+ .role-card .rc-title{font-size:13px;}
+ .role-card .rc-desc{font-size:11px;}
+ .m-card{padding:13px;}
+ .m-card-row{align-items:flex-start;gap:10px;}
+ .m-card-actions .btn{flex:1 1 100%;}
+ .btn{width:100%;}
+ .card-header .btn,.modal-close,.page-actions .btn{width:auto;}
+ .btn-sm{min-height:44px;}
+}
+

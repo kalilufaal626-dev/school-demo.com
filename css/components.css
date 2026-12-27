@@ -1,0 +1,123 @@
+/* CARDS */
+.card{background:#fff;border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;margin-bottom:20px;box-shadow:var(--shadow-sm);}
+.card-header{
+ padding:14px 18px;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;background:#fafafa;
+ gap:12px;
+}
+.card-title{font-size:14px;font-weight:700;}
+.card-body{padding:18px;}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th,td{overflow-wrap:anywhere;}
+th{
+ padding:9px 14px;text-align:left;font-size:11px;font-weight:700;color:var(--text-2);
+ text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border);background:#f9fafb;
+}
+td{padding:11px 14px;border-bottom:1px solid var(--border);color:var(--text);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#f9fafb;}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;}
+.badge-green{background:var(--success-light);color:var(--success);}
+.badge-red{background:var(--danger-light);color:var(--danger);}
+.badge-yellow{background:var(--warning-light);color:var(--warning);}
+.badge-blue{background:var(--primary-light);color:var(--primary);}
+.badge-gray{background:#f3f4f6;color:var(--text-2);}
+.badge-purple{background:var(--purple-light);color:var(--purple);}
+
+/* ATTENDANCE */
+.att-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.att-card{
+ background:#fff;border:1.5px solid var(--border);border-radius:12px;
+ padding:12px 14px;display:flex;align-items:center;justify-content:space-between;transition:border-color .2s,box-shadow .2s;
+ gap:10px;min-width:0;box-shadow:var(--shadow-sm);
+}
+.att-card.is-present{border-color:var(--success);}
+.att-card.is-absent{border-color:var(--danger);}
+.att-card h4{font-size:13px;font-weight:600;}
+.att-card p{font-size:11px;color:var(--text-2);margin-top:2px;}
+.att-toggle{display:flex;gap:6px;}
+.att-btn{
+ min-height:36px;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;
+ cursor:pointer;border:none;transition:all .15s;font-family:inherit;
+}
+.att-btn.p{background:var(--success-light);color:var(--success);}
+.att-btn.p.active{background:var(--success);color:#fff;}
+.att-btn.a{background:var(--danger-light);color:var(--danger);}
+.att-btn.a.active{background:var(--danger);color:#fff;}
+.att-chips{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.att-chip{display:flex;align-items:center;gap:5px;padding:5px 13px;border-radius:100px;font-size:12px;font-weight:700;}
+.att-chip.p{background:var(--success-light);color:var(--success);}
+.att-chip.a{background:var(--danger-light);color:var(--danger);}
+.att-chip.t{background:var(--primary-light);color:var(--primary);}
+
+/* MODAL */
+.modal-overlay{
+ position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;
+ display:none;align-items:center;justify-content:center;
+ padding:18px;backdrop-filter:blur(8px);
+}
+.modal-overlay.open{display:flex;animation:fadeIn .18s ease both;}
+.modal{
+ background:#fff;border-radius:20px;padding:26px;width:100%;max-width:480px;
+ max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.25);
+ animation:modalIn .2s ease both;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+.modal-header h2{font-size:17px;font-weight:800;}
+.modal-close{
+ background:var(--bg);border:none;width:30px;height:30px;border-radius:7px;
+ font-size:14px;cursor:pointer;color:var(--text-2);display:flex;align-items:center;justify-content:center;
+}
+.modal-close:hover{background:var(--border);}
+
+/* ANNOUNCEMENTS */
+.ann-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:10px;}
+.ann-hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px;}
+.ann-title{font-size:14px;font-weight:700;}
+.ann-date{font-size:11px;color:var(--text-2);white-space:nowrap;font-weight:500;}
+.ann-body{font-size:13px;color:var(--text-2);line-height:1.6;}
+
+/* SECTION HEADER */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;}
+
+/* TOAST */
+.toast-wrap{position:fixed;bottom:22px;right:22px;z-index:999;display:flex;flex-direction:column;gap:7px;}
+.toast{
+ background:var(--sidebar);color:#fff;border-radius:12px;padding:11px 16px;
+ font-size:13px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2);
+ animation:slideUp .3s ease;display:flex;align-items:center;gap:7px;
+}
+.toast.s{background:var(--success);}
+.toast.e{background:var(--danger);}
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* MISC */
+.loading{text-align:center;padding:36px;color:var(--text-2);font-size:13px;}
+.empty{text-align:center;padding:44px 20px;color:var(--text-2);}
+.empty .ei{font-size:38px;margin-bottom:10px;}
+.empty h3{font-size:15px;font-weight:600;color:var(--text);margin-bottom:5px;}
+.empty p{font-size:13px;}
+.flex{display:flex;}.gap-2{gap:8px;}.gap-3{gap:12px;}.items-center{align-items:center;}
+.mb-4{margin-bottom:16px;}.mb-6{margin-bottom:24px;}
+.search-input{
+ min-height:44px;padding:9px 13px;border:1.5px solid var(--border);border-radius:10px;
+ font-size:13px;font-family:'Public Sans',sans-serif;outline:none;background:#fff;transition:border-color .2s;
+}
+.search-input:focus{border-color:var(--primary);}
+.info-banner{
+ border-radius:12px;padding:13px 16px;margin-bottom:16px;font-size:13px;
+ display:flex;align-items:flex-start;gap:10px;
+}
+.info-banner.warn{background:#fef3c7;border:1px solid #f59e0b;color:#92400e;}
+.info-banner.info{background:var(--primary-light);border:1px solid var(--primary);color:var(--primary-dark);}
+.info-banner.success{background:var(--success-light);border:1px solid var(--success);color:#065f46;}
+
+
+/* INLINE EDIT */
+.inline-edit-wrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
