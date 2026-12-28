@@ -30,9 +30,9 @@ async function loadNotifications() {
     <div class="notif-item ${n.is_read ? '' : 'unread'}" onclick="markRead(${n.id}, this)">
       <div class="notif-dot ${n.is_read ? 'read' : ''}"></div>
       <div style="flex:1;">
-        <div class="notif-title">${n.title || 'Notification'}</div>
-        <div class="notif-body">${n.message.replace(/\n/g,'<br>')}</div>
-        <div class="notif-meta">${new Date(n.created_at).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}${n.sent_by_name ? ' · from ' + n.sent_by_name : ''}</div>
+        <div class="notif-title">${safe(n.title || 'Notification')}</div>
+        <div class="notif-body">${safe(n.message).replace(/\n/g,'<br>')}</div>
+        <div class="notif-meta">${new Date(n.created_at).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}${n.sent_by_name ? ' · from ' + safe(n.sent_by_name) : ''}</div>
       </div>
     </div>`).join('');
 

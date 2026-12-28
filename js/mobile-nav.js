@@ -13,14 +13,14 @@ function closeSidebar() {
 }
 
 // ── BOTTOM NAV ──
-const SHORT_TITLES = {dashboard:'Home', 'my-dashboard':'Home', 'my-announcements':'News'};
+const SHORT_TITLES = {dashboard:'Home', 'my-dashboard':'Home', 'my-announcements':'News', 'my-messages':'Messages'};
 const ADMIN_TABS = ['dashboard','attendance','students','fees'];
 
 function buildBottomNav(role) {
  const pages = pagesFor(role);
  document.getElementById('bottom-nav').classList.add('on');
- // Principals have more pages than fit, so the rest go under "More"
- const tabs = pages.length > 5 ? ADMIN_TABS : pages;
+ // When there are more pages than fit, the rest go under "More"
+ const tabs = pages.length <= 5 ? pages : ADMIN_TABS.every(p => pages.includes(p)) ? ADMIN_TABS : pages.slice(0, 4);
  const more = pages.filter(p => !tabs.includes(p));
  document.getElementById('bottom-nav-inner').innerHTML = tabs.map(page =>
  `<button type="button" class="bn-item" data-page="${page}" onclick="showPage('${page}')">${pageIcon(page)}${SHORT_TITLES[page] || PAGE_TITLES[page]}</button>`

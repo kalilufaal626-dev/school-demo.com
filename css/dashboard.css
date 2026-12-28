@@ -112,3 +112,11 @@
  .dash .stat{padding:16px 14px;}
  .dash .stat b{font-size:22px;}
 }
+
+/* Unread messages count in the menus */
+.nav-count{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#dc2626;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center;}
+.bn-item{position:relative;}
+.bn-item .nav-count{position:absolute;top:2px;left:calc(50% + 6px);margin:0;}
+.bn-more-item .nav-count{margin-left:auto;}
+#bn-more.has-new::after{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:#dc2626;}
+.dash .messages li.unread h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--primary);margin-right:8px;vertical-align:middle;}

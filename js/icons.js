@@ -9,6 +9,7 @@ const ICON_PATHS = {
  accounts: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.5-6 8-6s8 2 8 6',
  announcements: 'M4 10v4h3l8 5V5l-8 5zM19 9v6',
  audit: 'M12 7v5l3 2M12 21a9 9 0 100-18 9 9 0 000 18z',
+ messages: 'M4 6h16v12H4zM4 7l8 6 8-6',
  book: 'M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14',
  more: 'M4 7h16M4 12h16M4 17h16',
  signout: 'M10 4H5v16h5M14 8l4 4-4 4M18 12H9',

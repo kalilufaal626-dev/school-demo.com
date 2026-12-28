@@ -1,10 +1,13 @@
 // ── STUDENT AND PARENT PORTAL ──
 // Both see one student's record. Parents with more than one child can switch between them.
-const FAMILY_PAGES = ['my-dashboard','my-results','my-attendance','my-fees','my-announcements'];
+const FAMILY_PAGES = ['my-dashboard','my-results','my-attendance','my-fees','my-announcements','my-messages'];
 let family = null;
+let messages = null; // messages from the school, e.g. fee reminders
 
 async function loadFamilyPortal(studentId) {
- const [students, anns] = await Promise.all([api('/students'), api('/announcements')]);
+ const [students, anns, msgs] = await Promise.all([api('/students'), api('/announcements'), api('/notifications')]);
+ messages = listOf(msgs);
+ showMessageCount();
  const child = listOf(students).find(s => s.id === studentId) || listOf(students)[0];
  if (!Array.isArray(students) || !Array.isArray(anns)) { family = {failed: true}; return showFamilyPage(currentPage); }
  if (!child) { family = {students, anns, unlinked: true}; return showFamilyPage(currentPage); }
@@ -16,6 +19,7 @@ async function loadFamilyPortal(studentId) {
 
 function showFamilyPage(page) {
  if (!FAMILY_PAGES.includes(page)) return;
+ if (page === 'my-messages') return showMessages();
  const el = document.getElementById(`${page}-body`), isParent = currentUser.role === 'parent';
  const first = String(currentUser.full_name || '').split(' ')[0];
  if (!family?.child) {
@@ -105,3 +109,33 @@ function attendancePage() {
 
 const feesPage = () => family.fees.map(f => feePanel(f, [f.term, f.academic_year].filter(Boolean).join(', '))).join('')
  || panel('School fees', '', nothing('No fee records yet.'));
+
+// ── MESSAGES FROM THE SCHOOL ──
+const unread = () => listOf(messages).filter(m => !m.is_read).length;
+
+function showMessageCount() {
+ const n = unread();
+ document.querySelectorAll('[data-page="my-messages"]').forEach(b => {
+  b.querySelector('.nav-count')?.remove();
+  if (n) b.insertAdjacentHTML('beforeend', `<b class="nav-count" aria-label="${n} unread">${n > 99 ? '99+' : n}</b>`);
+ });
+ document.getElementById('bn-more')?.classList.toggle('has-new', !!n && !!document.querySelector('.bn-more-item[data-page="my-messages"]'));
+}
+
+const messageRows = list => list.length ? `<ul class="news messages">${list.map(m => `
+ <li class="${m.is_read ? '' : 'unread'}"><h3>${safe(m.title || 'Message from the school')}</h3><p>${safe(m.message)}</p>
+ <span class="sub">${[m.sent_by_name && 'From ' + safe(m.sent_by_name), showDay(m.created_at)].filter(Boolean).join(', ')}</span></li>`).join('')}</ul>`
+ : nothing('No messages yet. Reminders from the school will appear here.');
+
+async function showMessages() {
+ const el = document.getElementById('my-messages-body');
+ setPageHead({title: PAGE_TITLES['my-messages'], sub: 'From the school'});
+ if (messages === null) { el.innerHTML = '<div class="loading">Loading…</div>'; messages = listOf(await api('/notifications')); }
+ if (currentPage !== 'my-messages') return;
+ el.innerHTML = panel('Messages', '', messageRows(messages));
+ // Opening the page counts as reading them
+ const fresh = messages.filter(m => !m.is_read);
+ fresh.forEach(m => { m.is_read = true; });
+ showMessageCount();
+ await Promise.all(fresh.map(m => api(`/notifications/${m.id}/read`, {method: 'PATCH'})));
+}

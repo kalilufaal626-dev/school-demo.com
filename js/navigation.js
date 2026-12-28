@@ -4,9 +4,9 @@ const PAGE_TITLES = {
  grades:'Grades', teachers:'Teachers', fees:'Fees',
  accounts:'Portal accounts', announcements:'Announcements', audit:'Audit log',
  'my-dashboard':'My dashboard', 'my-results':'Results', 'my-attendance':'Attendance',
- 'my-fees':'Fees', 'my-announcements':'Announcements', notifications:'Notifications'
+ 'my-fees':'Fees', 'my-announcements':'Announcements', 'my-messages':'Messages', notifications:'Notifications'
 };
-const PAGE_ICONS = {'my-dashboard':'dashboard', 'my-results':'grades', 'my-attendance':'attendance', 'my-fees':'fees', 'my-announcements':'announcements'};
+const PAGE_ICONS = {'my-dashboard':'dashboard', 'my-results':'grades', 'my-attendance':'attendance', 'my-fees':'fees', 'my-announcements':'announcements', 'my-messages':'messages'};
 const pageIcon = page => icon(PAGE_ICONS[page] || page);
 
 const ADMIN_PAGES = ['dashboard','attendance','students','grades','teachers','fees','accounts','announcements','audit'];
@@ -14,8 +14,8 @@ const NAV = {
  admin: ADMIN_PAGES,
  principal: ADMIN_PAGES,
  teacher: ['dashboard','attendance','students','grades'],
- student: ['my-dashboard','my-results','my-attendance','my-announcements'],
- parent: ['my-dashboard','my-results','my-attendance','my-fees','my-announcements'],
+ student: ['my-dashboard','my-results','my-attendance','my-announcements','my-messages'],
+ parent: ['my-dashboard','my-results','my-attendance','my-fees','my-announcements','my-messages'],
 };
 const pagesFor = role => NAV[role] || NAV.teacher;
 
@@ -42,6 +42,7 @@ function showApp() {
  buildSidebar(role);
  buildBottomNav(role);
  showPage(pagesFor(role)[0]);
+ family = null; messages = null; // never show the previous person's data
  if (['student','parent'].includes(role)) loadFamilyPortal();
 }
 
